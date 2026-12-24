@@ -26,7 +26,6 @@ jobs:
           java-version-file: .java-version
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
-          cache-provider: basic
           # Écrit depuis dev, relu par les PR : sans cela, seule la branche par défaut remplit le cache.
           cache-read-only: ${{ github.ref != 'refs/heads/dev' }}
       - run: ./gradlew ktlintCheck lintDebug
@@ -42,7 +41,6 @@ jobs:
           java-version-file: .java-version
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
-          cache-provider: basic
           # Écrit depuis dev, relu par les PR : sans cela, seule la branche par défaut remplit le cache.
           cache-read-only: ${{ github.ref != 'refs/heads/dev' }}
       - run: ./gradlew testDebugUnitTest
@@ -63,7 +61,6 @@ jobs:
           java-version-file: .java-version
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
-          cache-provider: basic
           # Écrit depuis dev, relu par les PR : sans cela, seule la branche par défaut remplit le cache.
           cache-read-only: ${{ github.ref != 'refs/heads/dev' }}
       - run: ./gradlew assembleDebug
