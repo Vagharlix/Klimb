@@ -14,7 +14,8 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Klimb">
+        android:theme="@style/Theme.Klimb"
+        android:usesCleartextTraffic="false">
 
         <activity
             android:name=".MainActivity"

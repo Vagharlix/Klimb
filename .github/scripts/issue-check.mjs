@@ -47,5 +47,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     await api(url, 'PATCH', { state: 'closed', state_reason: 'not_planned' });
   }
   if (action === 'reopen') await api(url, 'PATCH', { state: 'open' });
-  console.log(`issue ${issue.number}: ${action ?? 'nothing to do'}`);
+  console.log(action ?? 'nothing to do');
 }
