@@ -19,6 +19,8 @@ These are the exact commands CI runs.
 
 Start from an up-to-date `dev` and target `dev`: GitHub offers `main` by default, which only holds the last published version. One PR brings one coherent result; fill in the template with the commands you ran and their results. Add a line to [docs/releases/unreleased.md](docs/releases/unreleased.md) when users can see the change.
 
+Klimb is under the [MIT licence](LICENSE), and so is what you contribute.
+
 ## Issues
 
 An issue that leaves out a part of the template is closed by a bot. Edit it to complete it and it reopens.
