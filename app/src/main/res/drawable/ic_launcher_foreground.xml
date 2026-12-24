@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Un K tracé comme une voie : le mur, deux mouvements, et les prises au bout. -->
+    <path android:strokeColor="#FFA993FF" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M42,34 L42,74 M42,58 L64,36 M50,51 L65,73" />
+    <path android:fillColor="#FFECEDEF"
+        android:pathData="M66,27a7.5,7.5 0,1 1,0 15a7.5,7.5 0,1 1,0 -15z" />
+    <path android:fillColor="#FF7BD389"
+        android:pathData="M66,67a7,7 0,1 1,0 14a7,7 0,1 1,0 -14z" />
+</vector>
