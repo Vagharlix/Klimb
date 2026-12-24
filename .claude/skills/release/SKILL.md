@@ -12,7 +12,7 @@ Merging the notes publishes, so the PR is the release. Never create a tag or a G
 3. Set `appVersion` in `app/build.gradle.kts`.
 4. Move the lines of `docs/releases/unreleased.md` to `docs/releases/X.Y.Z.md` and leave the empty headings behind. Keep only the headings used among `### Added`, `### Changed`, `### Fixed`; one line per change, from the user's point of view, no technical detail.
 5. Compare with `git log vPREVIOUS..origin/dev` so nothing users can see is missing.
-6. Run `node .github/scripts/release-version.mjs`: it must print `publish=true` and the right version.
+6. Run `git tag --list | node .github/scripts/release-version.mjs`: it must print `publish=true` and the right version.
 7. Open the draft PR to `dev`, titled `chore: release X.Y.Z`.
 8. Tell the owner, in French, what changes, what was checked and what wasn't, then ask. Merge only on "fusionne" and once the merge gate of `AGENTS.md` is passed.
 9. After the merge, follow the Release workflow to its end, then check that:

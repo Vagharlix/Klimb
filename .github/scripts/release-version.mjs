@@ -1,5 +1,5 @@
-// Dit au workflow Release s'il y a une version à publier, et laquelle.
-import { execFileSync } from 'node:child_process';
+// Dit au workflow Release s'il y a une version à publier, et laquelle. Les tags arrivent sur l'entrée standard :
+// git tag --list | node .github/scripts/release-version.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -26,7 +26,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const result = releaseOf({
     appVersion: appVersionOf(readFileSync('app/build.gradle.kts', 'utf8')),
     noteFiles: readdirSync('docs/releases'),
-    tags: execFileSync('git', ['tag', '--list'], { encoding: 'utf8' }).split('\n'),
+    tags: readFileSync(0, 'utf8').split(/\r?\n/),
   });
   for (const [key, value] of Object.entries(result)) console.log(`${key}=${value}`);
 }

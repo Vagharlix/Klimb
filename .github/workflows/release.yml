@@ -30,7 +30,9 @@ jobs:
         with:
           node-version-file: .node-version
       - id: version
-        run: node .github/scripts/release-version.mjs >> "$GITHUB_OUTPUT"
+        # Ce shell fait échouer l'étape si git échoue : sans les tags, une version déjà sortie repartirait.
+        shell: bash
+        run: git tag --list | node .github/scripts/release-version.mjs >> "$GITHUB_OUTPUT"
 
   build:
     name: Signed APK
