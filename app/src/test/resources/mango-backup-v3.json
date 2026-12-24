@@ -1,0 +1,145 @@
+{
+    "format": 3,
+    "app": "Mango",
+    "appVersion": "1.2.0",
+    "createdAt": "2026-12-20 18:00",
+    "profile": {
+        "id": 1,
+        "age": 30,
+        "heightCm": 175.0,
+        "weightKg": 66.5,
+        "sex": "MALE",
+        "activityLevel": "MODERATE",
+        "fingerMaxAddedKg": 10.0,
+        "pullUpMaxAddedKg": 20.0,
+        "groceryDay": 7,
+        "goal": "BOULDERING",
+        "dislikedIngredients": [
+            "olives"
+        ],
+        "programMode": "EVERGREEN",
+        "programWeeks": 12,
+        "programStartEpochDay": 20700,
+        "southernHemisphere": false,
+        "equipment": [
+            "FINGERBOARD",
+            "BOULDER_WALL",
+            "TRAINING_BOARD"
+        ],
+        "breakfastVariety": 2,
+        "stapleOptOut": [],
+        "breakfastPicks": [
+            3
+        ],
+        "carbOff": [],
+        "proteinOff": [],
+        "manualSwaps": {},
+        "manualSwapsUntil": 0,
+        "wholeChicken": "WHEN_IT_FITS",
+        "chickenKg": 1.6,
+        "kitchen": [],
+        "breakdownOn": 0,
+        "climbingDays": 4,
+        "disciplines": [
+            "BOULDER",
+            "ROUTES"
+        ],
+        "boulderMax": "6C",
+        "boulderFlash": "6C",
+        "routeMax": "6c",
+        "routeOnsight": "6c",
+        "weakPoints": [
+            "SLAB",
+            "HEEL_TOE"
+        ],
+        "weakPointsCheckedOn": 20710,
+        "weakPointsEveryWeeks": 4,
+        "gymScale": [
+            {
+                "name": "Rouge",
+                "color": 4294595154,
+                "fromFont": "6B+"
+            },
+            {
+                "name": "Bleu foncé",
+                "color": 4280041386,
+                "fromFont": "7A"
+            }
+        ],
+        "gymMax": "Rouge",
+        "gymFlash": "Rouge"
+    },
+    "userFoods": [],
+    "recipes": [
+        {
+            "id": 3,
+            "name": "Rice bowl",
+            "mealType": "LUNCH",
+            "cuisine": "",
+            "servings": 1,
+            "prepMinutes": 20,
+            "ingredients": [],
+            "steps": [],
+            "perServing": {
+                "kcal": 0.0,
+                "protein": 0.0,
+                "carbs": 0.0,
+                "fat": 0.0,
+                "fiber": 0.0,
+                "vitaminC": 0.0,
+                "omega3": 0.0
+            },
+            "isCustom": true,
+            "isUserModified": false,
+            "isHidden": false,
+            "batchMeals": 1,
+            "source": "",
+            "needsAny": []
+        }
+    ],
+    "removedRecipes": [],
+    "recipeNames": {
+        "3": "Rice bowl"
+    },
+    "pantry": [
+        {
+            "food": "rice",
+            "grams": 500.0,
+            "expiresOnEpochDay": 20800,
+            "addedOnEpochDay": 20700,
+            "frozen": false
+        }
+    ],
+    "barcodes": [],
+    "benchmarks": [
+        {
+            "id": 1,
+            "epochDay": 20701,
+            "bodyWeightKg": 66.0,
+            "results": {
+                "FINGER": 12.0,
+                "PULL": 25.5
+            }
+        },
+        {
+            "id": 2,
+            "epochDay": 20727,
+            "bodyWeightKg": 66.5,
+            "results": {
+                "DIP": 15.0
+            }
+        }
+    ],
+    "meals": [
+        {
+            "epochDay": 20720,
+            "mealType": "LUNCH",
+            "recipeId": 3,
+            "portions": 1.0,
+            "status": "PLANNED",
+            "swaps": {},
+            "batchId": 0,
+            "isLeftover": false
+        }
+    ]
+}
