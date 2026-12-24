@@ -1,0 +1,29 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml,json,mjs,md}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{kt,kts}]
+ktlint_code_style = intellij_idea
+max_line_length = 180
+ktlint_function_naming_ignore_when_annotated_with = Composable
+# Règles de pure mise en page désactivées : elles éclatent sur plusieurs lignes les tables de données
+# et les appels Compose courts, qui se relisent mieux sur une seule.
+ktlint_standard_argument-list-wrapping = disabled
+ktlint_standard_blank-line-between-when-conditions = disabled
+ktlint_standard_class-signature = disabled
+ktlint_standard_function-expression-body = disabled
+ktlint_standard_function-signature = disabled
+ktlint_standard_multiline-expression-wrapping = disabled
+ktlint_standard_spacing-between-declarations-with-annotations = disabled
