@@ -1,0 +1,32 @@
+name: Issue
+description: A bug, or something Klimb should do better.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is your problem?
+      description: What you did, what happened, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Debug log
+      description: |
+        Klimb version (Options → About & sources), Android version and phone model, then the steps that lead to the
+        problem and a screenshot. For an idea, write "not applicable".
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it a problem?
+      description: What it keeps you from doing, and how often it happens.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What is your ideal solution?
+    validations:
+      required: true
