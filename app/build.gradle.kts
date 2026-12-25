@@ -9,7 +9,7 @@ plugins {
 }
 
 // La version, à un seul endroit : le code de version Android et le tag de publication en découlent.
-val appVersion = "1.0.1"
+val appVersion = "1.0.2"
 
 // Signature : keystore.properties, écrit par le workflow Release à partir des secrets GitHub, désigne la clé.
 val releaseSigning = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { file ->
