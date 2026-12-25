@@ -1,5 +1,6 @@
 package com.klimb.e2e
 
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
@@ -29,17 +30,17 @@ import org.robolectric.annotation.GraphicsMode
 class WeakPointsCheckInTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
-    private fun shown(tag: String) = compose.onAllNodes(hasTestTag(tag)).fetchSemanticsNodes().isNotEmpty()
+    private fun shown(matcher: SemanticsMatcher) = compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty()
 
     @Test fun theSameWeakPointsCanBeKeptInOneTap() {
         val repo = (compose.activity.application as KlimbApp).repository
         val weakPoints = listOf(WeakPoint.SLAB, WeakPoint.DYNAMIC)
         runBlocking { repo.saveProfile(UserProfile(weakPoints = weakPoints, weakPointsCheckedOn = repo.today() - 40)) }
-        compose.waitUntil(30_000) { shown("open-today") || shown("review-weak-points") }
+        compose.waitUntil(30_000) { shown(hasScrollToNodeAction()) }
 
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasTestTag("keep-weak-points"))
         compose.onNodeWithTag("keep-weak-points").assertWidthIsAtLeast(80.dp).performClick()
-        compose.waitUntil(30_000) { !shown("review-weak-points") }
+        compose.waitUntil(30_000) { !shown(hasTestTag("keep-weak-points")) }
 
         val saved = runBlocking { repo.profile.first()!! }
         assertEquals(weakPoints, saved.weakPoints)
