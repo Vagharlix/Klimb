@@ -87,7 +87,7 @@ fun TimerScreen(onClose: () -> Unit) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Text("No timer running. Start one from an exercise or a session.", color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             }
-            OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth().height(54.dp)) { Text("Back") }
+            OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth().height(54.dp), colors = outlinedAccent()) { Text("Back") }
             return@Column
         }
 
@@ -208,6 +208,7 @@ fun TimerScreen(onClose: () -> Unit) {
                     onClick = { WorkoutTimerService.skip(context) },
                     modifier = Modifier.size(68.dp),
                     shape = RoundedCornerShape(18.dp),
+                    colors = outlinedAccent(),
                     contentPadding = ButtonDefaults.TextButtonContentPadding,
                 ) { Icon(Icons.Filled.SkipNext, contentDescription = "Skip to next interval") }
                 OutlinedButton(

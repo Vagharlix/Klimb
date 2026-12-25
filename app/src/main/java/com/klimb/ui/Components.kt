@@ -152,6 +152,10 @@ fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifi
     }
 }
 
+/** Couleurs des boutons secondaires : le contour suffit à les distinguer, le texte garde l'accent pour ne pas paraître désactivé. */
+@Composable
+fun outlinedAccent() = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary)
+
 /** Bas d'écran fixe qui porte l'action principale. */
 @Composable
 fun BottomActionBar(content: @Composable ColumnScope.() -> Unit) {

@@ -74,6 +74,7 @@ private val KlimbColors = darkColorScheme(
     surfaceContainer = Color(0xFF17191E),
     error = Danger,
     outline = Color(0xFF3A3E47),
+    outlineVariant = Color(0xFF3A3E47),
 )
 
 @Composable
