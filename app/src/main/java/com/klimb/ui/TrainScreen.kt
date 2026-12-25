@@ -146,8 +146,8 @@ private fun WeakPointsCheckIn(profile: UserProfile, today: Long, onReview: () ->
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            PrimaryButton(if (profile.weakPoints.isEmpty()) "Pick them" else "Update", onReview, Modifier.testTag("review-weak-points"), icon = null)
-            if (profile.weakPoints.isNotEmpty()) TextButton(onClick = onKeep) { Text("Still the same") }
+            PrimaryButton(if (profile.weakPoints.isEmpty()) "Pick them" else "Update", onReview, Modifier.weight(1f).testTag("review-weak-points"), icon = null)
+            if (profile.weakPoints.isNotEmpty()) TextButton(onClick = onKeep, modifier = Modifier.testTag("keep-weak-points")) { Text("Still the same") }
         }
     }
 }
