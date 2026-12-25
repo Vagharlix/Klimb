@@ -28,8 +28,8 @@ class BackupTest {
         assertEquals(BackupSummary("2026-12-20 18:00", hasProfile = true, benchmarks = 2, fromMango = true), summary)
         val b = BackupCodec.decode(text).backup
         assertEquals(66.5, b.profile!!.weightKg, 0.0)
-        assertEquals(listOf(WeakPoint.SLAB, WeakPoint.HEEL_TOE), b.profile!!.weakPoints)
-        assertEquals("Rouge", b.profile!!.gymMax)
+        assertEquals(listOf(WeakPoint.SLAB, WeakPoint.HEEL_TOE), b.profile.weakPoints)
+        assertEquals("Rouge", b.profile.gymMax)
         assertEquals(mapOf("FINGER" to 12.0, "PULL" to 25.5), b.benchmarks.first().results)
     }
 
@@ -46,7 +46,7 @@ class BackupTest {
               "benchmarks":[{"id":3,"epochDay":20000,"fingerMaxAddedKg":12.0,"pullUpMaxAddedKg":25.5,"bodyWeightKg":68.0}]}""",
         ).backup
         assertEquals(listOf(Discipline.ROUTES), b.profile!!.disciplines)
-        assertEquals(listOf(Equipment.PULL_UP_BAR, Equipment.WEIGHTS, Equipment.DUMBBELLS), b.profile!!.equipment)
+        assertEquals(listOf(Equipment.PULL_UP_BAR, Equipment.WEIGHTS, Equipment.DUMBBELLS), b.profile.equipment)
         assertEquals(mapOf("FINGER" to 12.0, "PULL" to 25.5), b.benchmarks.single().results)
     }
 

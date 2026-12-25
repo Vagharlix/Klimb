@@ -3,6 +3,7 @@ package com.klimb.data
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.core.content.edit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -46,7 +47,9 @@ class Backups(private val context: Context, private val repo: Repository) {
     fun startAutoSave(scope: CoroutineScope) {
         scope.launch {
             repo.backupChanges.debounce(3_000).collect {
-                if (_status.value.autoFile != null) runCatching { autoSaveNow() }
+                if (_status.value.autoFile != null) {
+                    val _ = runCatching { autoSaveNow() }
+                }
             }
         }
     }
@@ -58,7 +61,11 @@ class Backups(private val context: Context, private val repo: Repository) {
     suspend fun enableAutoSave(uri: Uri, displayName: String) {
         _status.value.autoFile?.takeIf { it != uri }?.let(::release)
         context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
-        prefs.edit().putString(KEY_URI, uri.toString()).putString(KEY_NAME, displayName).remove(KEY_ERROR).apply()
+        prefs.edit {
+            putString(KEY_URI, uri.toString())
+            putString(KEY_NAME, displayName)
+            remove(KEY_ERROR)
+        }
         lastWritten = null
         _status.value = readStatus()
         autoSaveNow()
@@ -66,7 +73,12 @@ class Backups(private val context: Context, private val repo: Repository) {
 
     fun disableAutoSave() {
         _status.value.autoFile?.let(::release)
-        prefs.edit().remove(KEY_URI).remove(KEY_NAME).remove(KEY_SAVED).remove(KEY_ERROR).apply()
+        prefs.edit {
+            remove(KEY_URI)
+            remove(KEY_NAME)
+            remove(KEY_SAVED)
+            remove(KEY_ERROR)
+        }
         _status.value = readStatus()
     }
 
@@ -79,9 +91,12 @@ class Backups(private val context: Context, private val repo: Repository) {
         try {
             write(uri, text)
             lastWritten = content
-            prefs.edit().putString(KEY_SAVED, now()).remove(KEY_ERROR).apply()
+            prefs.edit {
+                putString(KEY_SAVED, now())
+                remove(KEY_ERROR)
+            }
         } catch (e: Exception) {
-            prefs.edit().putString(KEY_ERROR, "Couldn't write the auto-save file – choose it again.").apply()
+            prefs.edit { putString(KEY_ERROR, "Couldn't write the auto-save file – choose it again.") }
         }
         _status.value = readStatus()
     }
@@ -117,7 +132,7 @@ class Backups(private val context: Context, private val repo: Repository) {
     }
 
     private fun release(uri: Uri) {
-        runCatching {
+        val _ = runCatching {
             context.contentResolver.releasePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         }
     }
