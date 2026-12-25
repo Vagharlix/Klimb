@@ -12,11 +12,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import org.robolectric.annotation.SQLiteMode
 
 /** Le dépôt sur une vraie base SQLite : ce que Room, ses convertisseurs et les transactions font des données. */
 @RunWith(AndroidJUnit4::class)
-@SQLiteMode(SQLiteMode.Mode.NATIVE)
 @Config(sdk = [34])
 class RepositoryTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()

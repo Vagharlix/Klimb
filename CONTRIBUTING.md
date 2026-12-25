@@ -1,6 +1,6 @@
 # Contributing
 
-Klimb needs JDK 17 or newer (`.java-version`), the Android SDK (platform 35) and, for the repository scripts, Node (`.node-version`). Gradle comes with the wrapper.
+Klimb needs JDK 17 or newer (`.java-version`), the Android SDK (platform 37.1) and, for the repository scripts, Node (`.node-version`). Gradle comes with the wrapper.
 
 ## Checks
 

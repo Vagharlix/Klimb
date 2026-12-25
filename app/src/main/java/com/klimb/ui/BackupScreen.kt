@@ -164,7 +164,11 @@ fun BackupScreen(onBack: () -> Unit) {
             SectionLabel("Manual", Modifier.padding(start = 4.dp, top = 4.dp))
             SectionCard {
                 PrimaryButton("Save backup file…", { saveFile.launch(Backups.suggestedFileName(auto = false)) }, Modifier.fillMaxWidth(), icon = Icons.Filled.FileDownload)
-                OutlinedButton(onClick = { openFile.launch(arrayOf(BackupCodec.MIME, "text/plain", "application/octet-stream")) }, modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(
+                    onClick = { openFile.launch(arrayOf(BackupCodec.MIME, "text/plain", "application/octet-stream")) },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = outlinedAccent(),
+                ) {
                     Text("Restore from a backup file…")
                 }
                 Text(

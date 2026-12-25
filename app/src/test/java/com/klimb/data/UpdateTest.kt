@@ -11,11 +11,9 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import org.robolectric.annotation.SQLiteMode
 
 /** Une base réellement écrite par la 1.0.0 s'ouvre toujours, avec ses données : ce qu'une mise à jour de Room pourrait casser. */
 @RunWith(AndroidJUnit4::class)
-@SQLiteMode(SQLiteMode.Mode.NATIVE)
 @Config(sdk = [34], application = Application::class)
 class UpdateTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
